@@ -3,197 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ImeshEditz designs clean, mobile-friendly websites for small businesses and creators.">
-  <meta name="theme-color" content="#141210">
-  <title>ImeshEditz — Web Design</title>
-
+  <meta name="description" content="ImeshEditz builds responsive websites for small businesses and creators.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>ImeshEditz — Web Design Studio</title>
   <style>
     :root {
-      color-scheme: dark;
-      --background: #141210;
-      --surface: #201d1a;
-      --text: #f8f2e9;
-      --muted: #c4bab0;
-      --accent: #f8a786;
-      --line: #413932;
+      --paper: #f7f6f0;
+      --ink: #17231e;
+      --muted: #505d54;
+      --line: #d9ddd2;
+      --green: #193d31;
+      --lime: #dcf3a4;
+      --serif: Georgia, "Times New Roman", serif;
     }
 
-    * { box-sizing: border-box; }
-
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: system-ui, sans-serif;
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, sans-serif;
     }
 
-    a { color: inherit; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: 3px solid #4e7d15; outline-offset: 5px; }
 
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
 
-    .wrap {
-      width: min(1120px, calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    header {
+    .site-header, .site-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px 24px;
+      gap: 14px 28px;
       padding-block: 22px;
-      border-bottom: 1px solid var(--line);
     }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-footer { color: var(--muted); font-size: .9rem; }
 
     .brand {
-      font-size: 1.18rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-size: 1.1rem;
       font-weight: 800;
-      text-decoration: none;
       letter-spacing: -.04em;
-    }
-
-    .brand span { color: var(--accent); }
-
-    nav {
-      display: flex;
-      gap: clamp(14px, 4vw, 32px);
-      font-size: .9rem;
-    }
-
-    nav a {
-      color: var(--muted);
       text-decoration: none;
     }
 
-    nav a:hover { color: var(--text); }
-
-    .hero {
-      padding-block: clamp(72px, 12vw, 148px);
-      background: radial-gradient(ellipse at 95% 25%, #452a24, transparent 58%);
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green);
+      color: var(--lime);
+      font: italic bold 1.1rem var(--serif);
     }
 
-    .label {
-      margin: 0 0 14px;
-      color: var(--accent);
-      font-size: .78rem;
+    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; }
+    nav a { text-decoration: none; }
+    nav a:hover, .text-link:hover { text-decoration: underline; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 {
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+
+    h1 { max-width: 13ch; font-size: clamp(2.9rem, 7vw, 6.35rem); }
+    h2 { font-size: clamp(2.5rem, 5.5vw, 4.35rem); }
+    h3 { margin-bottom: 7px; font-size: 1.1rem; line-height: 1.3; }
+
+    .eyebrow {
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: .75rem;
       font-weight: 750;
       letter-spacing: .13em;
       text-transform: uppercase;
     }
 
-    h1, h2, h3, p { margin-top: 0; }
+    .intro { max-width: 47ch; color: var(--muted); font-size: 1.05rem; }
 
-    h1, h2 {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      line-height: 1.04;
-      letter-spacing: -.045em;
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
+      align-items: center;
+      gap: clamp(30px, 6vw, 80px);
+      padding-block: clamp(58px, 9vw, 112px);
     }
 
-    h1 {
-      max-width: 12ch;
-      margin-bottom: 24px;
-      font-size: clamp(3rem, 9vw, 7.2rem);
-    }
-
-    h1 em { color: var(--accent); }
-
-    h2 {
-      margin-bottom: 22px;
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
-    }
-
-    h3 { margin-bottom: 7px; }
-
-    .intro {
-      max-width: 49ch;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-
+    .links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
     .button {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 12px 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 19px;
       border-radius: 100px;
-      background: var(--accent);
-      color: #1c1512;
-      font-weight: 750;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
       text-decoration: none;
     }
 
-    .button:hover { background: #ffd0bd; }
+    .button:hover { background: #275741; }
+    .text-link { font-weight: 650; text-decoration: none; }
 
-    .section {
-      padding-block: clamp(52px, 8vw, 92px);
-      border-top: 1px solid var(--line);
-    }
-
-    .grid {
+    .hero-art {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-      gap: 16px;
+      min-height: 330px;
+      overflow: hidden;
+      place-items: center;
+      isolation: isolate;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 25% 85%, #376352, transparent 65%),
+        var(--green);
     }
 
-    .card {
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      z-index: -1;
+      width: 84%;
+      aspect-ratio: 1;
+      border: 1px solid #dcf3a466;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-art::before { transform: translate(-24%, 25%); }
+    .hero-art::after { transform: translate(30%, -24%); }
+    .hero-art span {
+      color: var(--lime);
+      font: italic 400 clamp(8rem, 21vw, 16rem)/1 var(--serif);
+      letter-spacing: -.13em;
+      transform: translateX(-.1em);
+    }
+
+    .section { padding-block: clamp(45px, 7vw, 78px); border-top: 1px solid var(--line); }
+    .projects, .services, .steps { display: grid; gap: 18px; }
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .services, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .project {
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 18px;
-      background: var(--surface);
+      background: #fffef9;
     }
 
-    .card-copy { padding: 22px; }
+    .project-info { padding: 20px; }
+    .project-info p:last-child, .service p, .steps p { margin-bottom: 0; color: var(--muted); }
+    .project-info .eyebrow { margin-bottom: 7px; font-size: .67rem; }
 
-    .card-copy p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .preview {
+    .mockup {
       display: grid;
-      min-height: 240px;
-      place-items: center;
-      padding: 24px;
-      text-align: center;
+      min-height: 258px;
+      align-items: end;
+      overflow: hidden;
+      padding: 28px 7% 0;
     }
 
-    .preview strong {
-      display: block;
-      font: normal clamp(2.5rem, 6vw, 4.4rem)/1 Georgia, serif;
-      letter-spacing: -.06em;
+    .mockup-cafe { background: #edc4a2; }
+    .mockup-edit { background: #c6c9e9; }
+
+    .window {
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 10px 32px #151a252e;
     }
 
-    .preview small {
-      display: block;
-      margin-bottom: 12px;
+    .window-bar {
+      padding: 6px 12px;
+      background: #fdfff9;
+      color: #5e6961;
       font-size: .72rem;
+      letter-spacing: .2em;
+    }
+
+    .mock-page {
+      position: relative;
+      display: grid;
+      min-height: 212px;
+      align-content: center;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 24px 8%;
+    }
+
+    .mock-page small {
+      display: block;
+      margin-bottom: 6px;
+      font-size: .64rem;
       font-weight: 750;
-      letter-spacing: .16em;
+      letter-spacing: .09em;
       text-transform: uppercase;
     }
 
-    .coffee {
-      color: #331c12;
-      background: radial-gradient(ellipse at 50% 100%, #e5a26e, #f5d5ac 72%);
+    .mock-page strong {
+      display: block;
+      max-width: 8ch;
+      font: 400 clamp(2rem, 5vw, 3.35rem)/.98 var(--serif);
+      letter-spacing: -.065em;
     }
 
-    .creator {
-      color: #f8f2ff;
-      background: radial-gradient(ellipse at 70% 5%, #6141ac, #261d46 78%);
+    .cafe-page { background: #fff0d7; color: #40271c; }
+    .cafe-page::after {
+      position: absolute;
+      z-index: -1;
+      right: 9%;
+      top: 20%;
+      width: 34%;
+      aspect-ratio: 1;
+      border: 10px solid #f3dfb8;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 36%, #d99b61, #7c4027 70%);
+      box-shadow: 0 0 0 5px #fff9e7, 5px 9px 12px #713a3238;
+      content: "";
     }
 
-    footer {
-      padding-block: 24px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .9rem;
+    .edit-page { background: #181937; color: #f2f0ff; }
+    .edit-page::after {
+      position: absolute;
+      z-index: -1;
+      right: -7%;
+      top: 4%;
+      width: 44%;
+      aspect-ratio: 1;
+      border: 2px solid #c8baff;
+      border-radius: 26%;
+      background: repeating-linear-gradient(40deg, #494592 0 12px, #272857 12px 24px);
+      transform: rotate(-20deg);
+      content: "";
+    }
+
+    .service {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffef9;
+    }
+
+    .steps { margin: 0; padding-left: 1.35rem; }
+    .steps li { padding-right: 14px; }
+    .steps li::marker { color: var(--green); font-weight: 800; }
+
+    .contact {
+      margin-bottom: 14px;
+      padding: clamp(28px, 7vw, 64px);
+      border-radius: 22px;
+      background: var(--green);
+      color: white;
+    }
+
+    .contact p { max-width: 50ch; color: #e1eadf; }
+    .contact .button { background: var(--lime); color: var(--ink); }
+    .contact .button:hover { background: #edf8ce; }
+    .contact a:focus-visible { outline-color: var(--lime); }
+
+    @media (max-width: 760px) {
+      .hero, .projects, .services, .steps { grid-template-columns: 1fr; }
+      .hero-art { min-height: 235px; }
+      .steps { gap: 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -202,83 +282,123 @@
   </style>
 </head>
 
-<body>
-  <header class="wrap">
-    <a class="brand" href="./">Imesh<span>Editz</span></a>
+<body id="top">
+  <header class="site-header wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">I</span> ImeshEditz
+    </a>
     <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
+      <a href="#work">Portfolio</a>
       <a href="#services">Services</a>
+      <a href="#process">Process</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main>
+  <main class="wrap">
     <section class="hero">
-      <div class="wrap">
-        <p class="label">Web design for small businesses and creators</p>
-        <h1>A website that feels like <em>you.</em></h1>
+      <div>
+        <p class="eyebrow">Independent web design</p>
+        <h1>Websites for small businesses and creators.</h1>
         <p class="intro">
-          I build clean, mobile-friendly websites that make it easy for people
-          to see what you do and get in touch.
+          I build websites that make it easy for people to explore your work,
+          understand your services, and get in touch from any device.
         </p>
-        <a class="button" href="#work">See my design concepts <span aria-hidden="true">↓</span></a>
+        <div class="links">
+          <a class="button" href="#work">Explore the portfolio <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#contact">Get in touch</a>
+        </div>
       </div>
+      <div class="hero-art" aria-hidden="true"><span>Ie</span></div>
     </section>
 
-    <section class="section wrap" id="work">
-      <h2>Design concepts</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="preview coffee" aria-hidden="true">
-            <div><small>Neighborhood coffee shop</small><strong>Sunday Roast</strong></div>
+    <section class="section" id="work">
+      <h2>Portfolio concepts</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="mockup mockup-cafe" aria-hidden="true">
+            <div class="window">
+              <div class="window-bar">● ● ●</div>
+              <div class="mock-page cafe-page">
+                <small>Neighborhood café</small>
+                <strong>Sunday Roast</strong>
+              </div>
+            </div>
           </div>
-          <div class="card-copy">
+          <div class="project-info">
+            <p class="eyebrow">Small business website</p>
             <h3>Sunday Roast</h3>
-            <p>A café website concept with space for the menu, hours, and directions.</p>
+            <p>A café homepage designed around the details customers look for first. Menu, hours, and directions.</p>
           </div>
         </article>
 
-        <article class="card">
-          <div class="preview creator" aria-hidden="true">
-            <div><small>Video editing portfolio</small><strong>Frame Studio</strong></div>
+        <article class="project">
+          <div class="mockup mockup-edit" aria-hidden="true">
+            <div class="window">
+              <div class="window-bar">● ● ●</div>
+              <div class="mock-page edit-page">
+                <small>Editing &amp; motion</small>
+                <strong>Frame Studio</strong>
+              </div>
+            </div>
           </div>
-          <div class="card-copy">
+          <div class="project-info">
+            <p class="eyebrow">Creative portfolio</p>
             <h3>Frame Studio</h3>
-            <p>A portfolio concept that puts a video editor’s showreel front and center.</p>
+            <p>A video editor’s portfolio with space for a showreel, selected projects, and booking details.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section wrap" id="services">
-      <h2>What I can build</h2>
-      <div class="grid">
-        <article class="card card-copy">
-          <h3>Small business websites</h3>
-          <p>Give customers one place to find your services, hours, and contact details.</p>
+    <section class="section" id="services">
+      <h2>What I build</h2>
+      <div class="services">
+        <article class="service">
+          <h3>Business websites</h3>
+          <p>Show customers what you offer, where to find you, and how to reach you.</p>
         </article>
-        <article class="card card-copy">
-          <h3>Creator portfolios</h3>
-          <p>Showcase your best work and give potential clients a way to reach you.</p>
+        <article class="service">
+          <h3>Portfolio websites</h3>
+          <p>Put your strongest projects first and give potential clients a clear way to get in touch.</p>
         </article>
-        <article class="card card-copy">
+        <article class="service">
           <h3>Landing pages</h3>
-          <p>Create a focused page for a new service, product, or event.</p>
+          <p>Launch a service, product, or event with one page focused on a clear action.</p>
         </article>
       </div>
     </section>
 
-    <section class="section wrap" id="contact">
-      <h2>Have a website in mind?</h2>
-      <p class="intro">Tell me what you do and what you’d like visitors to do on your site.</p>
+    <section class="section" id="process">
+      <h2>How we’ll work together</h2>
+      <ol class="steps">
+        <li>
+          <h3>Plan</h3>
+          <p>We agree on your site’s goal, the pages you need, and what content to prepare.</p>
+        </li>
+        <li>
+          <h3>Design &amp; build</h3>
+          <p>I put together the site and share a preview so you can give feedback.</p>
+        </li>
+        <li>
+          <h3>Review &amp; launch</h3>
+          <p>We check the site on desktop and mobile before publishing it.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Let’s talk about your website.</h2>
+      <p>Tell me what you do, what you need the site to help you with, and when you’d like to launch.</p>
       <a class="button" href="https://github.com/kalumsuranga203-tech">
-        Find me on GitHub <span aria-hidden="true">↗</span>
+        View GitHub profile <span aria-hidden="true">↗</span>
       </a>
     </section>
-  </main>
 
-  <footer class="wrap">
-    <a class="brand" href="./">Imesh<span>Editz</span></a>
-  </footer>
+    <footer class="site-footer">
+      <span>ImeshEditz · Web Design</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </main>
 </body>
 </html>
