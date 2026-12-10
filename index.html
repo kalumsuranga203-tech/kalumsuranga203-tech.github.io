@@ -4,21 +4,86 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ImeshEditz builds responsive websites for small businesses and creators.">
-  <meta name="theme-color" content="#f7f6f0">
   <title>ImeshEditz — Web Design Studio</title>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+      let preference;
+
+      try {
+        const saved = localStorage.getItem("imesheditz-theme");
+        if (saved === "light" || saved === "dark") preference = saved;
+      } catch {
+        // The theme toggle still works when storage is unavailable.
+      }
+
+      function applyTheme() {
+        const theme = preference || (systemTheme.matches ? "dark" : "light");
+        root.dataset.theme = theme;
+
+        const button = document.getElementById("theme-toggle");
+        if (button) {
+          button.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+        }
+      }
+
+      applyTheme();
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("theme-toggle");
+        applyTheme();
+        button.hidden = false;
+
+        button.addEventListener("click", () => {
+          preference = root.dataset.theme === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem("imesheditz-theme", preference);
+          } catch {
+            // Keep the choice for the current page.
+          }
+          applyTheme();
+        });
+
+        systemTheme.addEventListener("change", applyTheme);
+      });
+    })();
+  </script>
+
   <style>
     :root {
+      color-scheme: light;
       --paper: #f7f6f0;
+      --card: #fffef9;
       --ink: #17231e;
       --muted: #505d54;
       --line: #d9ddd2;
-      --green: #193d31;
+      --action: #193d31;
+      --action-hover: #275741;
+      --action-text: #fff;
+      --focus: #4e7d15;
+      --forest: #193d31;
       --lime: #dcf3a4;
       --serif: Georgia, "Times New Roman", serif;
     }
 
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #111915;
+      --card: #19251e;
+      --ink: #f0f4eb;
+      --muted: #b6c2b8;
+      --line: #34443a;
+      --action: #dcf3a4;
+      --action-hover: #eaf9c4;
+      --action-text: #182319;
+      --focus: #dcf3a4;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       background: var(--paper);
@@ -26,29 +91,30 @@
       font: 16px/1.6 system-ui, sans-serif;
     }
 
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible { outline: 3px solid #4e7d15; outline-offset: 5px; }
-
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-
-    .site-header, .site-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px 28px;
-      padding-block: 22px;
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
     }
 
-    .site-header { border-bottom: 1px solid var(--line); }
-    .site-footer { color: var(--muted); font-size: .9rem; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+
+    .header, .footer, .header-tools, .links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+    }
+
+    .header, .footer { justify-content: space-between; padding-block: 20px; }
+    .header { border-bottom: 1px solid var(--line); }
+    .footer { color: var(--muted); font-size: .9rem; }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      color: var(--ink);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -.04em;
       text-decoration: none;
@@ -60,74 +126,85 @@
       height: 32px;
       place-items: center;
       border-radius: 10px;
-      background: var(--green);
+      background: var(--forest);
       color: var(--lime);
       font: italic bold 1.1rem var(--serif);
     }
 
-    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; }
-    nav a { text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; }
+    nav a, .text-link { text-decoration: none; }
     nav a:hover, .text-link:hover { text-decoration: underline; }
+
+    .theme-toggle {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { border-color: var(--muted); }
 
     h1, h2, h3, p { margin-top: 0; }
     h1, h2 {
       margin-bottom: 20px;
       font-family: var(--serif);
       font-weight: 400;
-      line-height: 1;
+      line-height: 1.03;
       letter-spacing: -.055em;
     }
 
-    h1 { max-width: 13ch; font-size: clamp(2.9rem, 7vw, 6.35rem); }
-    h2 { font-size: clamp(2.5rem, 5.5vw, 4.35rem); }
+    h1 { max-width: 13ch; font-size: clamp(2.65rem, 7vw, 6.1rem); }
+    h2 { font-size: clamp(2.25rem, 5.5vw, 4rem); }
     h3 { margin-bottom: 7px; font-size: 1.1rem; line-height: 1.3; }
 
     .eyebrow {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
       color: var(--muted);
       font-size: .75rem;
       font-weight: 750;
-      letter-spacing: .13em;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
 
-    .intro { max-width: 47ch; color: var(--muted); font-size: 1.05rem; }
+    .intro { max-width: 47ch; color: var(--muted); font-size: 1.06rem; }
 
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
       align-items: center;
-      gap: clamp(30px, 6vw, 80px);
-      padding-block: clamp(58px, 9vw, 112px);
+      gap: clamp(24px, 6vw, 74px);
+      padding-block: clamp(48px, 9vw, 106px);
     }
 
-    .links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
     .button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 19px;
+      gap: 9px;
+      padding: 11px 18px;
       border-radius: 100px;
-      background: var(--green);
-      color: white;
+      background: var(--action);
+      color: var(--action-text);
       font-weight: 700;
       text-decoration: none;
     }
 
-    .button:hover { background: #275741; }
-    .text-link { font-weight: 650; text-decoration: none; }
+    .button:hover { background: var(--action-hover); }
+    .text-link { font-weight: 650; }
 
     .hero-art {
       position: relative;
       display: grid;
-      min-height: 330px;
+      min-height: 320px;
       overflow: hidden;
       place-items: center;
       isolation: isolate;
+      border: 1px solid #55806b;
       border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 25% 85%, #376352, transparent 65%),
-        var(--green);
+      background: radial-gradient(ellipse at 25% 80%, #376352, var(--forest) 68%);
     }
 
     .hero-art::before, .hero-art::after {
@@ -142,137 +219,120 @@
 
     .hero-art::before { transform: translate(-24%, 25%); }
     .hero-art::after { transform: translate(30%, -24%); }
+
     .hero-art span {
       color: var(--lime);
-      font: italic 400 clamp(8rem, 21vw, 16rem)/1 var(--serif);
-      letter-spacing: -.13em;
-      transform: translateX(-.1em);
+      font: italic 400 clamp(7rem, 21vw, 15rem)/1 var(--serif);
+      letter-spacing: -.12em;
+      transform: translateX(-.07em);
     }
 
-    .section { padding-block: clamp(45px, 7vw, 78px); border-top: 1px solid var(--line); }
+    .section { padding-block: clamp(44px, 7vw, 76px); border-top: 1px solid var(--line); }
     .projects, .services, .steps { display: grid; gap: 18px; }
     .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    .project {
+    .card {
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #fffef9;
+      border-radius: 16px;
+      background: var(--card);
     }
 
-    .project-info { padding: 20px; }
-    .project-info p:last-child, .service p, .steps p { margin-bottom: 0; color: var(--muted); }
-    .project-info .eyebrow { margin-bottom: 7px; font-size: .67rem; }
+    .card-copy { padding: 20px; }
+    .card-copy p:last-child, .steps p { margin-bottom: 0; color: var(--muted); }
+    .card-copy .eyebrow { margin-bottom: 7px; font-size: .68rem; }
 
-    .mockup {
-      display: grid;
-      min-height: 258px;
-      align-items: end;
-      overflow: hidden;
-      padding: 28px 7% 0;
-    }
-
-    .mockup-cafe { background: #edc4a2; }
-    .mockup-edit { background: #c6c9e9; }
+    .preview { padding: 28px 7% 0; }
+    .preview-cafe { background: #edc4a2; }
+    .preview-edit { background: #c6c9e9; }
 
     .window {
       overflow: hidden;
       border-radius: 12px 12px 0 0;
-      box-shadow: 0 10px 32px #151a252e;
+      box-shadow: 0 10px 32px #151a2533;
     }
 
     .window-bar {
       padding: 6px 12px;
       background: #fdfff9;
       color: #5e6961;
-      font-size: .72rem;
-      letter-spacing: .2em;
+      font-size: .7rem;
+      letter-spacing: .16em;
     }
 
     .mock-page {
       position: relative;
       display: grid;
-      min-height: 212px;
+      min-height: 196px;
       align-content: center;
       overflow: hidden;
       isolation: isolate;
-      padding: 24px 8%;
+      padding: 22px 8%;
     }
 
     .mock-page small {
-      display: block;
       margin-bottom: 6px;
-      font-size: .64rem;
+      font-size: .65rem;
       font-weight: 750;
       letter-spacing: .09em;
       text-transform: uppercase;
     }
 
     .mock-page strong {
-      display: block;
-      max-width: 8ch;
-      font: 400 clamp(2rem, 5vw, 3.35rem)/.98 var(--serif);
-      letter-spacing: -.065em;
+      max-width: 7ch;
+      font: 400 clamp(2rem, 5vw, 3.2rem)/.98 var(--serif);
+      letter-spacing: -.06em;
     }
 
     .cafe-page { background: #fff0d7; color: #40271c; }
-    .cafe-page::after {
+    .edit-page { background: #181937; color: #f2f0ff; }
+
+    .mock-page::after {
       position: absolute;
       z-index: -1;
-      right: 9%;
-      top: 20%;
-      width: 34%;
+      top: 22%;
+      right: 7%;
+      width: 31%;
       aspect-ratio: 1;
-      border: 10px solid #f3dfb8;
+      content: "";
+    }
+
+    .cafe-page::after {
+      border: 8px solid #f3dfb8;
       border-radius: 50%;
       background: radial-gradient(circle at 40% 36%, #d99b61, #7c4027 70%);
-      box-shadow: 0 0 0 5px #fff9e7, 5px 9px 12px #713a3238;
-      content: "";
+      box-shadow: 0 0 0 4px #fff9e7, 5px 9px 12px #713a3238;
     }
 
-    .edit-page { background: #181937; color: #f2f0ff; }
     .edit-page::after {
-      position: absolute;
-      z-index: -1;
-      right: -7%;
-      top: 4%;
-      width: 44%;
-      aspect-ratio: 1;
       border: 2px solid #c8baff;
-      border-radius: 26%;
+      border-radius: 22%;
       background: repeating-linear-gradient(40deg, #494592 0 12px, #272857 12px 24px);
       transform: rotate(-20deg);
-      content: "";
-    }
-
-    .service {
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fffef9;
     }
 
     .steps { margin: 0; padding-left: 1.35rem; }
     .steps li { padding-right: 14px; }
-    .steps li::marker { color: var(--green); font-weight: 800; }
+    .steps li::marker { color: var(--action); font-weight: 800; }
 
     .contact {
       margin-bottom: 14px;
-      padding: clamp(28px, 7vw, 64px);
+      padding: clamp(24px, 7vw, 62px);
+      border: 1px solid #55806b;
       border-radius: 22px;
-      background: var(--green);
+      background: var(--forest);
       color: white;
     }
 
-    .contact p { max-width: 50ch; color: #e1eadf; }
-    .contact .button { background: var(--lime); color: var(--ink); }
+    .contact p { max-width: 49ch; color: #e1eadf; }
+    .contact .button { background: var(--lime); color: #182319; }
     .contact .button:hover { background: #edf8ce; }
     .contact a:focus-visible { outline-color: var(--lime); }
 
     @media (max-width: 760px) {
       .hero, .projects, .services, .steps { grid-template-columns: 1fr; }
-      .hero-art { min-height: 235px; }
+      .hero-art { min-height: 205px; }
       .steps { gap: 22px; }
     }
 
@@ -283,16 +343,20 @@
 </head>
 
 <body id="top">
-  <header class="site-header wrap">
+  <header class="header wrap">
     <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">I</span> ImeshEditz
     </a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Portfolio</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </nav>
+
+    <div class="header-tools">
+      <nav aria-label="Main navigation">
+        <a href="#work">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden></button>
+    </div>
   </header>
 
   <main class="wrap">
@@ -315,8 +379,8 @@
     <section class="section" id="work">
       <h2>Portfolio concepts</h2>
       <div class="projects">
-        <article class="project">
-          <div class="mockup mockup-cafe" aria-hidden="true">
+        <article class="card">
+          <div class="preview preview-cafe" aria-hidden="true">
             <div class="window">
               <div class="window-bar">● ● ●</div>
               <div class="mock-page cafe-page">
@@ -325,15 +389,15 @@
               </div>
             </div>
           </div>
-          <div class="project-info">
+          <div class="card-copy">
             <p class="eyebrow">Small business website</p>
             <h3>Sunday Roast</h3>
-            <p>A café homepage designed around the details customers look for first. Menu, hours, and directions.</p>
+            <p>A café homepage that puts the menu, opening hours, and directions within easy reach.</p>
           </div>
         </article>
 
-        <article class="project">
-          <div class="mockup mockup-edit" aria-hidden="true">
+        <article class="card">
+          <div class="preview preview-edit" aria-hidden="true">
             <div class="window">
               <div class="window-bar">● ● ●</div>
               <div class="mock-page edit-page">
@@ -342,7 +406,7 @@
               </div>
             </div>
           </div>
-          <div class="project-info">
+          <div class="card-copy">
             <p class="eyebrow">Creative portfolio</p>
             <h3>Frame Studio</h3>
             <p>A video editor’s portfolio with space for a showreel, selected projects, and booking details.</p>
@@ -354,15 +418,15 @@
     <section class="section" id="services">
       <h2>What I build</h2>
       <div class="services">
-        <article class="service">
+        <article class="card card-copy">
           <h3>Business websites</h3>
           <p>Show customers what you offer, where to find you, and how to reach you.</p>
         </article>
-        <article class="service">
+        <article class="card card-copy">
           <h3>Portfolio websites</h3>
-          <p>Put your strongest projects first and give potential clients a clear way to get in touch.</p>
+          <p>Put your strongest projects first and give potential clients a way to get in touch.</p>
         </article>
-        <article class="service">
+        <article class="card card-copy">
           <h3>Landing pages</h3>
           <p>Launch a service, product, or event with one page focused on a clear action.</p>
         </article>
@@ -389,13 +453,16 @@
 
     <section class="contact" id="contact">
       <h2>Let’s talk about your website.</h2>
-      <p>Tell me what you do, what you need the site to help you with, and when you’d like to launch.</p>
-      <a class="button" href="https://github.com/kalumsuranga203-tech">
-        View GitHub profile <span aria-hidden="true">↗</span>
-      </a>
+      <p>Send me a short message about what you do, what you need on your site, and when you’d like to launch.</p>
+      <div class="links">
+        <a class="button" href="https://wa.me/94704400430?text=Hi%20ImeshEditz%21%20I%27d%20like%20to%20talk%20about%20a%20website%20project.">
+          Message me on WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link" href="https://github.com/kalumsuranga203-tech">GitHub profile</a>
+      </div>
     </section>
 
-    <footer class="site-footer">
+    <footer class="footer">
       <span>ImeshEditz · Web Design</span>
       <a href="#top">Back to top ↑</a>
     </footer>
